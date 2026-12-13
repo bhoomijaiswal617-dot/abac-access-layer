@@ -1,0 +1,58 @@
+{
+  "policies": [
+    {
+      "id": "P1-read-own-tenant",
+      "effect": "permit",
+      "actions": ["read"],
+      "conditions": [
+        {"attr": "subject.tenant", "op": "eq", "value": "$resource.tenant"},
+        {"attr": "subject.clearance", "op": "gte", "value": "$resource.sensitivity_level"}
+      ]
+    },
+    {
+      "id": "P2-export-own-tenant",
+      "effect": "permit",
+      "actions": ["export"],
+      "conditions": [
+        {"attr": "subject.tenant", "op": "eq", "value": "$resource.tenant"},
+        {"attr": "subject.clearance", "op": "gte", "value": "$resource.sensitivity_level"},
+        {"attr": "subject.clearance", "op": "gte", "value": 2},
+        {"attr": "environment.network", "op": "in", "value": ["corporate", "vpn"]}
+      ]
+    },
+    {
+      "id": "D1-partner-business-hours",
+      "effect": "deny",
+      "actions": ["read", "export"],
+      "conditions": [
+        {"attr": "subject.user_type", "op": "eq", "value": "partner"},
+        {"attr": "environment.hour", "op": "not_between", "value": [9, 18]}
+      ]
+    },
+    {
+      "id": "D2-restricted-needs-mfa",
+      "effect": "deny",
+      "actions": ["read", "export"],
+      "conditions": [
+        {"attr": "resource.sensitivity_level", "op": "gte", "value": 3},
+        {"attr": "environment.mfa_verified", "op": "eq", "value": false}
+      ]
+    },
+    {
+      "id": "D3-no-pii-export-without-pii-access",
+      "effect": "deny",
+      "actions": ["export"],
+      "conditions": [
+        {"attr": "resource.contains_pii", "op": "eq", "value": true},
+        {"attr": "subject.pii_access", "op": "eq", "value": false}
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "O1-mask-pii",
+      "do": "mask_pii_columns",
+      "conditions": [{"attr": "subject.pii_access", "op": "eq", "value": false}]
+    }
+  ]
+}

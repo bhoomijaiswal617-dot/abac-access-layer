@@ -1,0 +1,6 @@
+{
+  "sales_orders": {"tenant": "acme", "sensitivity_level": 1, "contains_pii": false, "pii_columns": []},
+  "customers": {"tenant": "acme", "sensitivity_level": 2, "contains_pii": true, "pii_columns": ["name", "email", "phone"]},
+  "hr_salaries": {"tenant": "acme", "sensitivity_level": 3, "contains_pii": true, "pii_columns": ["name", "salary"]},
+  "globex_orders": {"tenant": "globex", "sensitivity_level": 1, "contains_pii": false, "pii_columns": []}
+}

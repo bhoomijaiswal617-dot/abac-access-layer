@@ -1,0 +1,6 @@
+{
+  "alice": {"tenant": "acme", "user_type": "employee", "department": "analytics", "clearance": 1, "pii_access": false},
+  "bob": {"tenant": "acme", "user_type": "employee", "department": "finance", "clearance": 3, "pii_access": true},
+  "dave": {"tenant": "acme", "user_type": "employee", "department": "engineering", "clearance": 2, "pii_access": false},
+  "carol": {"tenant": "globex", "user_type": "partner", "department": "sales", "clearance": 1, "pii_access": false}
+}
