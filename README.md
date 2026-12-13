@@ -97,9 +97,12 @@ carol  read    sales_orders   default            DENY   no policy permits this r
 
 Each decision is one JSON line with the request ID, timestamp, user, tenant, resource, action, environment, decision, reason, matching policies, obligations, rows returned and masked columns. This makes it possible to answer who accessed what, when, and which policy decided.
 
+```
 2026-12-13T13:54:06 carol  read    globex_orders  ALLOW permitted by P1-read-own-tenant
 2026-12-13T13:54:06 carol  read    globex_orders  DENY  denied by D1-partner-business-hours
 2026-12-13T13:54:06 carol  read    sales_orders   DENY  no policy permits this request (default deny)
+```
+
 ## Design decisions
 
 - **Policies are data, not code:** rules live in a JSON file, so they can change without editing Python.
