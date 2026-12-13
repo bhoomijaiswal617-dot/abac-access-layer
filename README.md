@@ -74,33 +74,31 @@ python src/cli.py demo
 
 Output:
 
-```
 USER   ACTION  TABLE          ENVIRONMENT        RESULT REASON
-alice  read    sales_orders   default            ALLOW  permitted by P1-read-own-tenant (PII masked)
+alice  read    sales_orders   default            ALLOW  permitted by P1-read-own-tenant
 alice  read    customers      default            DENY   no policy permits this request (default deny)
 alice  read    hr_salaries    default            DENY   no policy permits this request (default deny)
 dave   read    customers      default            ALLOW  permitted by P1-read-own-tenant (PII masked)
 dave   export  customers      default            DENY   denied by D3-no-pii-export-without-pii-access
-dave   export  sales_orders   default            ALLOW  permitted by P2-export-own-tenant (PII masked)
+dave   export  sales_orders   default            ALLOW  permitted by P2-export-own-tenant
 bob    read    customers      default            ALLOW  permitted by P1-read-own-tenant
 bob    read    hr_salaries    default            ALLOW  permitted by P1-read-own-tenant
 bob    read    hr_salaries    mfa_verified=False DENY   denied by D2-restricted-needs-mfa
 bob    export  customers      network=public     DENY   no policy permits this request (default deny)
-carol  read    globex_orders  default            ALLOW  permitted by P1-read-own-tenant (PII masked)
+carol  read    globex_orders  default            ALLOW  permitted by P1-read-own-tenant
 carol  read    globex_orders  hour=22            DENY   denied by D1-partner-business-hours
 carol  read    sales_orders   default            DENY   no policy permits this request (default deny)
 
 13/13 scenarios behaved as expected
-```
-
 
 
 ## Audit log
 
 Each decision is one JSON line with the request ID, timestamp, user, tenant, resource, action, environment, decision, reason, matching policies, obligations, rows returned and masked columns. This makes it possible to answer who accessed what, when, and which policy decided.
 
-(Add a sample from `python src/cli.py audit --last 3`.)
-
+2026-12-13T13:54:06 carol  read    globex_orders  ALLOW permitted by P1-read-own-tenant
+2026-12-13T13:54:06 carol  read    globex_orders  DENY  denied by D1-partner-business-hours
+2026-12-13T13:54:06 carol  read    sales_orders   DENY  no policy permits this request (default deny)
 ## Design decisions
 
 - **Policies are data, not code:** rules live in a JSON file, so they can change without editing Python.
