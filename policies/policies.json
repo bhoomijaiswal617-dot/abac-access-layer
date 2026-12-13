@@ -52,7 +52,10 @@
     {
       "id": "O1-mask-pii",
       "do": "mask_pii_columns",
-      "conditions": [{"attr": "subject.pii_access", "op": "eq", "value": false}]
+      "conditions": [
+        {"attr": "subject.pii_access", "op": "eq", "value": false},
+        {"attr": "resource.contains_pii", "op": "eq", "value": true}
+      ]
     }
   ]
 }
