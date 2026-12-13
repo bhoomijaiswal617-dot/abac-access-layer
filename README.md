@@ -73,7 +73,7 @@ python src/cli.py demo
 ```
 
 Output:
-
+```
 USER   ACTION  TABLE          ENVIRONMENT        RESULT REASON
 alice  read    sales_orders   default            ALLOW  permitted by P1-read-own-tenant
 alice  read    customers      default            DENY   no policy permits this request (default deny)
@@ -89,8 +89,9 @@ carol  read    globex_orders  default            ALLOW  permitted by P1-read-own
 carol  read    globex_orders  hour=22            DENY   denied by D1-partner-business-hours
 carol  read    sales_orders   default            DENY   no policy permits this request (default deny)
 
+...
 13/13 scenarios behaved as expected
-
+```
 
 ## Audit log
 
